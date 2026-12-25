@@ -208,6 +208,7 @@ body.talking #speedo{opacity:.2}
   <button id="phWeatherBtn">🌧 മഴ / വെയിൽ · Weather</button>
   <button id="phDayBtn">☀️ പകൽ / രാത്രി · Day / Night</button>
   <button id="phQualityBtn">✨ Graphics: Ultra</button>
+  <button id="phVoiceBtn">🔊 ശബ്ദം കേട്ട് നോക്കൂ · Test Malayalam voice</button>
   <button id="phSaveBtn">💾 Save game · സേവ് ചെയ്യൂ</button>
   <button id="phLoadBtn">↩ Restore save</button>
   <button class="gold" id="phClose">Close</button>
@@ -6439,18 +6440,18 @@ var npcStyles=[
 ];
 var walkers=[];
 var walkerTalk=[
- ['ചേച്ചി','“മഴയത്ത് കുട എടുക്കാൻ മറന്നു മോനേ, വീടെത്താറായി.”','I forgot my umbrella in this rain, home is near.'],
- ['അമ്മ','“കുന്നുകരയിലേക്ക് ബസ് വരുമോ മോനേ?”','Will the bus to Kunnukara come, son?'],
- ['ചേട്ടൻ','“റോഡിൽ വെള്ളം കയറി, പതുക്കെ ഓടിക്കണേ.”','Water on the road, ride slowly.'],
- ['സുഹൃത്ത്','“ഡാ, ബിസ്മില്ല ഹോട്ടലിൽ ചായ കുടിക്കാൻ പോകാം!”','Let us go have tea at Bismillah Hotel!'],
- ['അപ്പൂപ്പൻ','“പണ്ട് ഈ റോഡ് മണ്ണ് റോഡായിരുന്നു മോനേ.”','This road used to be a mud road, son.'],
- ['വിദ്യാർത്ഥി','“ചേട്ടാ, MES കോളേജിലേക്ക് എത്ര ദൂരമുണ്ട്?”','How far is MES College?'],
- ['ഓട്ടോ ചേട്ടൻ','“ആലുവ മെട്രോ വരെ പോകണോ?”','Need a ride to Aluva Metro?'],
+ ['ചേച്ചി','“അയ്യോ മോനേ, കുട എടുക്കാൻ മറന്നു! സാരമില്ല, വീടെത്താറായി.”','Oh son, I forgot my umbrella! Never mind, home is near.'],
+ ['അമ്മ','“മോനേ, കുന്നുകരയ്ക്ക് ബസ് ഇപ്പോ വരുമോ?”','Son, will the bus to Kunnukara come now?'],
+ ['ചേട്ടൻ','“റോഡിൽ വെള്ളം കയറിയിട്ടുണ്ട് ട്ടോ, പതുക്കെ ഓടിച്ചാ മതി.”','Water is on the road, just ride slowly.'],
+ ['സുഹൃത്ത്','“ഡാ, ബിസ്മില്ലയിൽ പോയി ഒരു ചായ കുടിച്ചാലോ?”','Da, shall we go have a tea at Bismillah?'],
+ ['അപ്പൂപ്പൻ','“പണ്ട് ഇതൊക്കെ മണ്ണ് റോഡായിരുന്നു മോനേ, ഇപ്പഴാ ടാർ വന്നത്.”','This used to be a mud road, son. Tar came only now.'],
+ ['വിദ്യാർത്ഥി','“ചേട്ടാ, MES കോളേജിലേക്ക് ഇനി എത്ര ദൂരമുണ്ട്?”','Chetta, how far is MES College from here?'],
+ ['ഓട്ടോ ചേട്ടൻ','“ആലുവ മെട്രോ വരെ പോകണോ മോനേ? കയറിക്കോ.”','Need a ride to Aluva Metro, son? Hop in.'],
  ['നഴ്‌സ്','“SNIMS-ൽ ഡ്യൂട്ടി കഴിഞ്ഞു, വീട്ടിലേക്ക് പോകുവാ.”','Duty at SNIMS is over, going home.'],
- ['അമ്മാവൻ','“പാടത്ത് മീൻ കയറി മോനേ, ഇന്ന് നല്ല കറി കിട്ടും.”','Fish came into the paddy, good curry today.'],
- ['ചേച്ചി','“വയൽക്കര ക്ഷേത്രത്തിൽ ഉത്സവം അടുത്താഴ്ചയാ.”','Vayalkara temple festival is next week.'],
- ['കണ്ടക്ടർ','“പറവൂരിലേക്ക് അടുത്ത ബസ് ഉടനെ ഉണ്ട്.”','Next bus to Paravur is soon.'],
- ['ചേട്ടൻ','“മഞ്ഞളി തോട് കടന്നാൽ കപ്പേള എത്തും.”','Cross Manjaly canal to reach Kappela.']
+ ['അമ്മാവൻ','“പാടത്ത് മീൻ കയറിയിട്ടുണ്ട് മോനേ, ഇന്ന് നല്ല കറി കിട്ടും.”','Fish came into the paddy, son. Good curry today.'],
+ ['ചേച്ചി','“വയൽക്കര ക്ഷേത്രത്തിൽ ഉത്സവം അടുത്താഴ്ചയാ ട്ടോ.”','Vayalkara temple festival is next week.'],
+ ['കണ്ടക്ടർ','“പറവൂരിലേക്കുള്ള ബസ് ഇപ്പോ വരും, ഇവിടെ നിന്നോ മോനേ.”','The bus to Paravur will come now, wait here son.'],
+ ['ചേട്ടൻ','“മഞ്ഞളി തോട് കടന്നാ കപ്പേള എത്തും, നേരെ പോയാ മതി.”','Cross Manjaly canal and you reach Kappela, just go straight.']
 ];
 for(var wi=0;wi<16;wi++){
   var style=Object.assign({},npcStyles[wi%npcStyles.length]);
@@ -6475,15 +6476,15 @@ function talkSpot(x,z,ry,style,who,line,cap){
   talkNPCs.push({g:p,bubble:bubble,female:!!style.female,x:x,z:z,who:who,line:line,cap:cap,phase:rnd()*6});
   registerCull(p,x,z,140);
 }
-talkSpot(-238,44,.6,{mundu:true,moustache:true,bag:true},'ചായക്കട ചേട്ടൻ · പറവൂർ','“മോനേ, ഒരു ചായ കുടിച്ചിട്ട് പോകൂ. മഴയത്ത് ചൂട് ചായ സൂപ്പറാ!”','Have a hot tea before you go, son!');
-talkSpot(-90,-8,.3,{female:true,saree:0xf8fafc},'നഴ്‌സ് · SNIMS ചാലക്ക','“SNIMS-ൽ നിന്ന് മരുന്ന് റെഡിയാ. വയൽക്കരയിലേക്ക് പതുക്കെ പോകണേ.”','Medicine is ready from SNIMS. Ride slowly to Vayalkara.');
-talkSpot(-16,7,Math.PI,{beard:true,hair:'curly'},'കൂട്ടുകാരൻ · കുന്നുകര','“ഡാ, കുന്നുകരയിൽ നിന്ന് പറവൂർ 7 km, ആലുവ 10 km. മഞ്ഞളി തോട് കടന്നാൽ എളുപ്പമാ!”','Paravur 7 km, Aluva 10 km from Kunnukara!');
-talkSpot(-52,-44,.8,{elder:true,female:true,stick:true},'അമ്മൂമ്മ · വയൽക്കര','“വയൽക്കര പാടത്ത് വെള്ളം കയറി മോനേ, ബണ്ടിലൂടെ പതുക്കെ ഓടിക്കണേ.”','Water has risen in the Vayalkara paddy, ride slowly.');
-talkSpot(12,-20,-.2,{backpack:true,scale:.85},'വിദ്യാർത്ഥി · MES കോളേജ്','“ചേട്ടാ, MES കോളേജിലേക്ക് ബസ് വന്നോ? ക്ലാസ് തുടങ്ങാറായി!”','Has the bus to MES College come? Class is starting!');
-talkSpot(52,-74,-.5,{shirt:0x9a7b4f,capHat:0x9a7b4f,moustache:true},'ഓട്ടോ ചേട്ടൻ · അയ്യൂർ','“ആലുവയ്ക്ക് പോകുവാണോ? മെട്രോ സ്റ്റേഷൻ വരെ ഞാനും ഉണ്ട്!”','Going to Aluva? I am also heading to the metro station!');
-talkSpot(104,2,Math.PI,{mundu:true,glasses:true},'കടക്കാരൻ · അടുവാശ്ശേരി','“അടുവാശ്ശേരി കഴിഞ്ഞാൽ ചെങ്ങമനാട്, പിന്നെ നേരെ ആലുവ ടൗൺ.”','After Aduvassery comes Chengamanad, then Aluva town.');
-talkSpot(228,74,Math.PI-.7,{shirt:0x166534,capHat:0x166534},'KSRTC കണ്ടക്ടർ · ആലുവ','“ആലുവ ബസ് സ്റ്റാൻഡിൽ നിന്ന് പറവൂരിലേക്ക് അടുത്ത ബസ് ഉടനെ ഉണ്ട്!”','Next bus to Paravur leaves soon from Aluva stand!');
-talkSpot(232,116,Math.PI,{mundu:true,elder:true},'മീൻകാരൻ · മണപ്പുറം','“പെരിയാറിലെ പുതിയ മീൻ വന്നിട്ടുണ്ട്, വേണോ മോനേ?”','Fresh fish from the Periyar river has arrived!');
+talkSpot(-238,44,.6,{mundu:true,moustache:true,bag:true},'ചായക്കട ചേട്ടൻ · പറവൂർ','“ആ മോനേ, വാ വാ! ഒരു ചായ കുടിച്ചിട്ട് പോയ്‌ക്കോ, മഴയത്ത് ചൂട് ചായ നല്ലതാ.”','Have a hot tea before you go, son!');
+talkSpot(-90,-8,.3,{female:true,saree:0xf8fafc},'നഴ്‌സ് · SNIMS ചാലക്ക','“ആ, മരുന്ന് റെഡിയാ ട്ടോ. വയൽക്കരയിലേക്ക് പതുക്കെ പോയാ മതി.”','Medicine is ready from SNIMS. Ride slowly to Vayalkara.');
+talkSpot(-16,7,Math.PI,{beard:true,hair:'curly'},'കൂട്ടുകാരൻ · കുന്നുകര','“ഡാ, ഇവിടുന്ന് പറവൂർ 7 km, ആലുവ 10 km. മഞ്ഞളി തോട് കടന്നാ എളുപ്പമാ!”','Paravur 7 km, Aluva 10 km from Kunnukara!');
+talkSpot(-52,-44,.8,{elder:true,female:true,stick:true},'അമ്മൂമ്മ · വയൽക്കര','“മോനേ, പാടത്ത് വെള്ളം കയറിയിട്ടുണ്ട്. ബണ്ടിലൂടെ പതുക്കെ ഓടിച്ചോ ട്ടോ.”','Water has risen in the Vayalkara paddy, ride slowly.');
+talkSpot(12,-20,-.2,{backpack:true,scale:.85},'വിദ്യാർത്ഥി · MES കോളേജ്','“ചേട്ടാ, MES കോളേജിലേക്ക് ബസ് വന്നോ? ക്ലാസ് തുടങ്ങാറായി, വേഗം എത്തണം!”','Has the bus to MES College come? Class is starting!');
+talkSpot(52,-74,-.5,{shirt:0x9a7b4f,capHat:0x9a7b4f,moustache:true},'ഓട്ടോ ചേട്ടൻ · അയ്യൂർ','“ആലുവയ്ക്ക് പോകുവാണോ? മെട്രോ വരെ ഞാനും ഉണ്ട്, വാ.”','Going to Aluva? I am also heading to the metro station!');
+talkSpot(104,2,Math.PI,{mundu:true,glasses:true},'കടക്കാരൻ · അടുവാശ്ശേരി','“അടുവാശ്ശേരി കഴിഞ്ഞാ ചെങ്ങമനാട്, പിന്നെ നേരെ ആലുവ ടൗൺ തന്നെ.”','After Aduvassery comes Chengamanad, then Aluva town.');
+talkSpot(228,74,Math.PI-.7,{shirt:0x166534,capHat:0x166534},'KSRTC കണ്ടക്ടർ · ആലുവ','“ആലുവ സ്റ്റാൻഡിൽ നിന്ന് പറവൂരിലേക്ക് ബസ് ഇപ്പോ ഉണ്ട് ട്ടോ!”','Next bus to Paravur leaves soon from Aluva stand!');
+talkSpot(232,116,Math.PI,{mundu:true,elder:true},'മീൻകാരൻ · മണപ്പുറം','“മോനേ, പെരിയാറിലെ പുതിയ മീൻ വന്നിട്ടുണ്ട്. വേണോ?”','Fresh fish from the Periyar river has arrived!');
 
 var glassMat=new THREE.MeshStandardMaterial({color:0x8fc3dd,roughness:.06,metalness:.1,transparent:true,opacity:.8});
 glassMat.envMapIntensity=1.35;
@@ -6764,7 +6765,7 @@ function buildVenue(spot){
       'This shop has good things at low prices.');
   }else{
     talkSpot(npc1.x,npc1.z,spot.ry+Math.PI,{female:true},
-      'വീട്ടമ്മ · '+spot.ml,'“വാ മോനേ, വീട്ടിനകത്ത് കയറി ഇരിക്കൂ. ചായ എടുക്കട്ടെ?”',
+      'വീട്ടമ്മ · '+spot.ml,'“ആ മോനേ, വാ. അകത്ത് കയറി ഇരിക്ക്, ചായ എടുക്കട്ടെ?”',
       'Come inside the house, son. Shall I make tea?');
     talkSpot(npc2.x,npc2.z,spot.ry+2.8,{elder:true,mundu:true,glasses:true},
       'അച്ഛൻ · '+spot.ml,'“മഴയത്ത് യാത്ര ബുദ്ധിമുട്ടാ മോനേ, പതുക്കെ ഓടിക്കണേ.”',
@@ -6925,10 +6926,10 @@ function setupGenericInterior(e){
   });
   var spots=shop?[[0,-3.1],[3.4,1.6]]:[[3.9,-2.2],[-2.6,1.9]];
   var lines=shop?[
-    ['കടക്കാരൻ · '+e.ml,'“വാ മോനേ, അകത്ത് കയറി ഇരിക്കൂ. എന്താ വേണ്ടത്? ചായയും പഴംപൊരിയും സാധനങ്ങളും ഉണ്ട്, വാങ്ങാം!”','Come in, son. Tea, pazhampori and goods are here, you can buy!'],
-    ['ഉപഭോക്താവ് · '+e.ml,'“ഈ കടയിലെ സാധനങ്ങൾ നല്ലതാ മോനേ, വിലയും കുറവാ.”','This shop has good things at low prices.']]
+    ['കടക്കാരൻ · '+e.ml,'“ആ മോനേ, വാ വാ, അകത്ത് കയറി ഇരിക്ക്. എന്താ വേണ്ടേ? ചായയും പഴംപൊരിയും സാധനങ്ങളും എല്ലാം ഉണ്ട്.”','Come in, son. Tea, pazhampori and goods are here, you can buy!'],
+    ['ഉപഭോക്താവ് · '+e.ml,'“ഈ കടയിലെ സാധനങ്ങൾ നല്ലതാ മോനേ, വിലയും കുറവാ ട്ടോ.”','This shop has good things at low prices.']]
    :[
-    ['അച്ഛൻ · '+e.ml,'“വാ മോനേ, ഇരിക്കൂ. മഴയത്ത് യാത്ര ബുദ്ധിമുട്ടാ, പതുക്കെ ഓടിക്കണേ.”','Come in, sit down. Travelling in rain is hard, ride slowly.'],
+    ['അച്ഛൻ · '+e.ml,'“വാ മോനേ, ഇരിക്ക്. മഴയത്ത് യാത്ര ബുദ്ധിമുട്ടാ, പതുക്കെ ഓടിച്ചാ മതി.”','Come in, sit down. Travelling in rain is hard, ride slowly.'],
     ['വീട്ടമ്മ · '+e.ml,'“വാ മോനേ, വീട്ടിനകത്ത് കയറി ഇരിക്കൂ. ചായ എടുക്കട്ടെ?”','Come inside the house, son. Shall I make tea?']];
   genNpcEntries.forEach(function(entry,i){
     var wp=localToWorld(e,spots[i][0],spots[i][1]);
@@ -7585,35 +7586,35 @@ var lightning={t:6+Math.random()*10,flash:0};
 /* ---------- missions: real route order ---------- */
 var missions=[
  {x:-242,z:46,place:'North Paravur Bus Stand',who:'ചേട്ടൻ · പറവൂർ',ava:'🚌',
-  line:'“ആലുവാക്കാരാ, ഈ മരുന്ന് ചാലക്ക SNIMS-ൽ എത്തിക്കണം. മഞ്ഞളി തോട് കടന്ന് നേരെ പോകൂ!”',
+  line:'“ആലുവാക്കാരാ, ഈ മരുന്ന് ഒന്ന് ചാലക്ക SNIMS-ൽ എത്തിക്കണേ. മഞ്ഞളി തോട് കടന്ന് നേരെ പോയാ മതി!”',
   task:'പറവൂർ ബസ് സ്റ്റാൻഡിൽ നിന്ന് പാഴ്‌സൽ എടുക്കൂ',pay:0,
   cap:'Take this medicine to SNIMS Chalakka, across the Manjaly canal!'},
  {x:-92,z:-6,place:'SNIMS Chalakka',who:'നഴ്‌സ് · SNIMS ചാലക്ക',ava:'🏥',
-  line:'“മരുന്ന് കിട്ടി, നന്ദി! ഇനി വയൽക്കര കളരിക്കൽ ക്ഷേത്രത്തിനടുത്ത് ഒരു ഡെലിവറി ഉണ്ട്.”',
+  line:'“ആ, മരുന്ന് കിട്ടി, നന്ദി ട്ടോ! ഇനി വയൽക്കര കളരിക്കൽ ക്ഷേത്രത്തിനടുത്ത് ഒരു ഡെലിവറി കൂടി ഉണ്ട്.”',
   task:'ചാലക്ക SNIMS-ൽ മരുന്ന് എത്തിക്കൂ',pay:140,
   cap:'Medicine received! Next delivery near Kalarikkal Temple, Vayalkara.'},
  {x:-58,z:-46,place:'Vayalkara',who:'അമ്മൂമ്മ · വയൽക്കര',ava:'👵',
-  line:'“മോനേ, പാടത്ത് വെള്ളം കയറി. പതുക്കെ പോയി MES കോളേജിൽ ഇത് കൊടുക്കൂ.”',
+  line:'“മോനേ, പാടത്ത് വെള്ളം കയറിയിട്ടുണ്ട് ട്ടോ. പതുക്കെ പോയി MES കോളേജിൽ ഇത് കൊടുത്തേക്ക്.”',
   task:'വയൽക്കരയിൽ എത്തൂ — പാടശേഖരത്തിനടുത്ത്',pay:160,
   cap:'Water in the paddy fields, dear. Take this to MES College carefully.'},
  {x:14,z:-18,place:'MES College, Kunnukara',who:'വിദ്യാർത്ഥി · MES കോളേജ്',ava:'🎓',
-  line:'“നന്ദി ചേട്ടാ! ഇനി അയ്യൂർ പള്ളിക്കടുത്ത് ഒരാൾ കാത്തിരിക്കുന്നു.”',
+  line:'“നന്ദി ചേട്ടാ! ഇനി അയ്യൂർ പള്ളിക്കടുത്ത് ഒരാള് കാത്തിരിക്കുന്നുണ്ട്.”',
   task:'MES College, Kunnukara-യിൽ എത്തിക്കൂ',pay:150,
   cap:'Thanks! Someone is waiting near Ayroor church.'},
  {x:58,z:-76,place:'Ayroor',who:'സുഹൃത്ത് · അയ്യൂർ',ava:'⛪',
-  line:'“ഡാ, അടുവാശ്ശേരിയിലെ കടയിൽ ഈ സാധനം കൊടുത്താൽ പിന്നെ ആലുവ മാത്രം!”',
+  line:'“ഡാ, ഈ സാധനം അടുവാശ്ശേരിയിലെ കടയിൽ കൊടുത്താ പിന്നെ ആലുവ മാത്രമേ ഉള്ളൂ!”',
   task:'അയ്യൂർ St. Antony പള്ളിക്കടുത്ത് എത്തൂ',pay:170,
   cap:'Drop this at the Aduvassery shop, then only Aluva remains!'},
  {x:102,z:2,place:'Aduvassery',who:'കടക്കാരൻ · അടുവാശ്ശേരി',ava:'🏪',
-  line:'“കിട്ടി മോനേ! ചെങ്ങമനാട് കഴിഞ്ഞ് നേരെ ആലുവ മെട്രോ സ്റ്റേഷനിലേക്ക് പോകൂ.”',
+  line:'“ആ, കിട്ടി മോനേ! ചെങ്ങമനാട് കഴിഞ്ഞ് നേരെ ആലുവ മെട്രോയിലേക്ക് പോയ്‌ക്കോ.”',
   task:'അടുവാശ്ശേരിയിൽ എത്തിക്കൂ',pay:160,
   cap:'Got it! Go via Chengamanad straight to Aluva Metro station.'},
  {x:228,z:58,place:'Aluva Metro',who:'യാത്രക്കാരി · ആലുവ മെട്രോ',ava:'🚇',
-  line:'“ഒരുപാട് നന്ദി! അവസാനം മണപ്പുറത്ത് എത്തിയാൽ ഇന്നത്തെ പണി കഴിഞ്ഞു.”',
+  line:'“ഒരുപാട് നന്ദി ട്ടോ! അവസാനം മണപ്പുറത്ത് എത്തിയാ ഇന്നത്തെ പണി കഴിഞ്ഞു.”',
   task:'ആലുവ മെട്രോ സ്റ്റേഷനിൽ എത്തൂ',pay:200,
   cap:'Thank you so much! Last stop is Manappuram, then work is done.'},
  {x:236,z:110,place:'Aluva Manappuram',who:'ആലുവാക്കാരൻ',ava:'🏆',
-  line:'“എത്തി! പറവൂർ → ചാലക്ക → കുന്നുകര → വയൽക്കര → അയ്യൂർ → ആലുവ. മഴയിലും നമ്മൾ ജയിച്ചു! 🏆”',
+  line:'“എത്തി മോനേ! പറവൂർ, ചാലക്ക, കുന്നുകര, വയൽക്കര, അയ്യൂർ, പിന്നെ ആലുവ. മഴയിലും നമ്മൾ ജയിച്ചു! 🏆”',
   task:'ആലുവ മണപ്പുറത്ത് എത്തൂ — Final delivery!',pay:320,
   cap:'Reached! Paravur to Aluva — we won even in the rain!'}
 ];
@@ -7635,13 +7636,15 @@ function showToast(who,line,cap,ava,silent){
   toastWho.textContent=who;toastLine.textContent=line;toastCap.textContent=cap||'';
   toastAva.textContent=ava||'🛵';
   toast.classList.add('show');
-  clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('show');},5600);
-  /* dialogue is SPOKEN, not only shown */
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove('show');},
+    Math.min(12000,Math.max(5600,String(line).length*95+1800)));
+  /* dialogue is SPOKEN aloud, one line at a time, never overlapping */
   if(!silent&&typeof playing!=='undefined'&&playing&&typeof speakML==='function'&&
      !(typeof dlg!=='undefined'&&dlg&&dlg.open)){
     var m=String(line).match(/“([^”]+)”/);
     if(m&&/[\u0D00-\u0D7F]/.test(m[1]))
-      speakML(m[1],/അമ്മ|ചേച്ചി|നഴ്‌സ്|യാത്രക്കാരി|വീട്ടമ്മ|ഉപഭോക്താവ്/.test(who));
+      speakML(m[1],/അമ്മൂമ്മ|അമ്മ|ചേച്ചി|നഴ്‌സ്|യാത്രക്കാരി|വീട്ടമ്മ|ഉപഭോക്താവ്/.test(who));
   }
 }
 function setMission(){
@@ -7797,145 +7800,269 @@ document.getElementById('phoneBtn').addEventListener('click',function(){
 document.getElementById('phClose').addEventListener('click',function(){
   document.getElementById('phone').classList.remove('open');
 });
+document.getElementById('phVoiceBtn').addEventListener('click',function(){
+  unlockSpeech();
+  if(typeof dlg!=='undefined'&&dlg){dlg.voice=true;
+    document.getElementById('dlgVoice').textContent='🔊';}
+  speakML('“ആ മോനേ, ഞാൻ ആലുവാക്കാരൻ! മഴയത്ത് പതുക്കെ ഓടിച്ചാ മതി ട്ടോ. ഒരു ചായ കുടിച്ചിട്ട് നമുക്ക് പോകാം.”',false);
+});
 /* ============ MALAYALAM DIALOGUE SYSTEM — every NPC talks ============
    Voice-like captions: typewriter Malayalam + English caption + speech
    blips, and real Malayalam voice when the device has an ml voice.
    Player picks Malayalam replies; NPC answers back. */
 var nearTalk=null,nearTalkD=1e9;
 var DIALOG_EXTRA=[
- {match:'അമ്മൂമ്മ',ava:'👵',more:[['“പണ്ടൊക്കെ ഈ പാടത്ത് നെല്ല് വിളഞ്ഞിരുന്നു മോനേ, ഇപ്പോൾ വെള്ളം മാത്രം.”','This paddy used to grow rice, son. Now only water.'],
+ {match:'അമ്മൂമ്മ',ava:'👵',more:[['“പണ്ടൊക്കെ ഈ പാടത്ത് നെല്ല് വിളഞ്ഞിരുന്നു മോനേ, ഇപ്പോ വെള്ളം മാത്രമേ ഉള്ളൂ.”','This paddy used to grow rice, son. Now only water.'],
    ['“വീട്ടിൽ പേരക്കുട്ടികൾ വരുന്നുണ്ട്, അവർക്ക് പഴംപൊരി ഉണ്ടാക്കണം.”','Grandchildren are coming home, I must make pazhampori.']],
-  route:['“ബണ്ടിലൂടെ നേരെ പോയാൽ കുന്നുകര എത്തും മോനേ, വെള്ളത്തിൽ ഇറങ്ങരുത്.”','Go straight along the bund to Kunnukara, do not enter the water.'],
+  route:['“ബണ്ടിലൂടെ നേരെ പോയാ കുന്നുകര എത്തും മോനേ, വെള്ളത്തിൽ ഇറങ്ങരുത് ട്ടോ.”','Go straight along the bund to Kunnukara, do not enter the water.'],
   bye:['“ശരി മോനേ, സൂക്ഷിച്ച് പോകണേ. ദൈവം കാക്കട്ടെ.”','Alright son, go carefully. God bless you.']},
- {match:'അമ്മാവൻ',ava:'👨',more:[['“മഞ്ഞളി തോട്ടിൽ ഇന്ന് കരിമീൻ കിട്ടി, വീട്ടിൽ കറി വെക്കണം.”','Got karimeen from Manjaly canal today, must cook curry.'],
-   ['“മഴ കഴിഞ്ഞാൽ പാടത്ത് പണി തുടങ്ങാം.”','Work in the paddy can start after the rain.']],
-  route:['“തോട് കടന്ന് നേരെ പോയാൽ കപ്പേള, പിന്നെ കുന്നുകര.”','Cross the canal straight to Kappela, then Kunnukara.'],
-  bye:['“ശരി മോനേ, പിന്നെ കാണാം.”','Alright son, see you later.']},
- {match:'ചായക്കട',ava:'🍵',more:[['“പഴംപൊരി ചൂടോടെ ഉണ്ട്, ഒരെണ്ണം കഴിച്ചിട്ട് പോകൂ.”','Hot pazhampori is ready, eat one before you go.'],
-   ['“മഴയത്ത് ചായക്കടയിൽ ആള് കൂടുതലാ മോനേ.”','More people come to the tea stall in the rain, son.']],
-  route:['“ഇവിടെ നിന്ന് നേരെ പോയാൽ ചാലക്ക, പിന്നെ കുന്നുകര. ആലുവയ്ക്ക് പത്ത് കിലോമീറ്റർ.”','Straight from here to Chalakka, then Kunnukara. Aluva is 10 km.'],
+ {match:'അമ്മാവൻ',ava:'👨',more:[['“മഞ്ഞളി തോട്ടിൽ ഇന്ന് കരിമീൻ കിട്ടി മോനേ, വീട്ടിൽ കറി വെക്കണം.”','Got karimeen from Manjaly canal today, must cook curry.'],
+   ['“മഴ ഒന്ന് നിന്നാ പാടത്ത് പണി തുടങ്ങാം.”','Once the rain stops, work in the paddy can start.']],
+  route:['“തോട് കടന്ന് നേരെ പോയാ കപ്പേള, പിന്നെ കുന്നുകര തന്നെ.”','Cross the canal straight to Kappela, then Kunnukara.'],
+  bye:['“ശരി മോനേ, പിന്നെ കാണാട്ടോ.”','Alright son, see you later.']},
+ {match:'ചായക്കട',ava:'🍵',more:[['“പഴംപൊരി ചൂടോടെ ഉണ്ട് മോനേ, ഒരെണ്ണം കഴിച്ചിട്ട് പോയ്‌ക്കോ.”','Hot pazhampori is ready, eat one before you go.'],
+   ['“മഴയത്ത് ചായക്കടയിൽ ആള് കൂടുതലാ മോനേ, എല്ലാവരും ചായ കുടിക്കാൻ വരും.”','More people come to the tea stall in the rain, son.']],
+  route:['“ഇവിടുന്ന് നേരെ പോയാ ചാലക്ക, പിന്നെ കുന്നുകര. ആലുവയ്ക്ക് പത്ത് കിലോമീറ്റർ ഉണ്ട്.”','Straight from here to Chalakka, then Kunnukara. Aluva is 10 km.'],
   bye:['“ശരി മോനേ, വീണ്ടും വരണേ!”','Alright son, come again!']},
- {match:'നഴ്‌സ്',ava:'👩‍⚕️',more:[['“ഇന്ന് SNIMS-ൽ രോഗികൾ കൂടുതലായിരുന്നു, ഡ്യൂട്ടി കഴിഞ്ഞപ്പോൾ മഴയും.”','Many patients at SNIMS today, and rain after duty.'],
-   ['“മരുന്ന് സമയത്ത് കഴിക്കാൻ പറയണേ, മറക്കരുത്.”','Tell them to take the medicine on time, do not forget.']],
-  route:['“ചാലക്കയിൽ നിന്ന് കിഴക്കോട്ട് പോയാൽ കുന്നുകര, പിന്നെ അടുവാശ്ശേരി വഴി ആലുവ.”','East from Chalakka to Kunnukara, then via Aduvassery to Aluva.'],
-  bye:['“ശരി, സൂക്ഷിച്ച് ഓടിക്കണേ. മഴയത്ത് റോഡ് വഴുക്കും.”','Alright, ride carefully. The road is slippery in rain.']},
- {match:'കൂട്ടുകാരൻ',ava:'🧑',more:[['“ഡാ, വൈകുന്നേരം ബിസ്മില്ല ഹോട്ടലിൽ ചായ കുടിക്കാൻ വരുന്നോ?”','Hey, coming for tea at Bismillah Hotel in the evening?'],
-   ['“നമ്മുടെ കുന്നുകര പാടം കണ്ടോ? മഴയിൽ സൂപ്പറാ!”','Did you see our Kunnukara paddy? Super in the rain!']],
-  route:['“കിഴക്കോട്ട് അടുവാശ്ശേരി, ചെങ്ങമനാട്, പിന്നെ ആലുവ. പടിഞ്ഞാറോട്ട് പറവൂർ.”','East to Aduvassery, Chengamanad, then Aluva. West to Paravur.'],
-  bye:['“ശരി ഡാ, പിന്നെ കാണാം!”','Alright da, see you later!']},
- {match:'സുഹൃത്ത്',ava:'🧑',more:[['“ഹോട്ടലിലെ ചായയും ബോണ്ടയും സൂപ്പറാ ഡാ.”','The hotel tea and bonda are super, da.'],
-   ['“മഴ നിന്നാൽ ഫുട്ബോൾ കളിക്കാൻ പോകാം.”','When the rain stops, let us play football.']],
-  route:['“നേരെ പോയാൽ കുന്നുകര ടൗൺ, അവിടെ നിന്ന് എല്ലായിടത്തേക്കും വഴിയുണ്ട്.”','Straight to Kunnukara town, roads to everywhere from there.'],
+ {match:'നഴ്‌സ്',ava:'👩‍⚕️',more:[['“ഇന്ന് SNIMS-ൽ രോഗികൾ ഒരുപാട് ഉണ്ടായിരുന്നു, ഡ്യൂട്ടി കഴിഞ്ഞപ്പോ മഴയും.”','Many patients at SNIMS today, and rain after duty.'],
+   ['“മരുന്ന് സമയത്ത് കഴിക്കാൻ പറയണേ, മറക്കരുത് ട്ടോ.”','Tell them to take the medicine on time, do not forget.']],
+  route:['“ചാലക്കയിൽ നിന്ന് കിഴക്കോട്ട് പോയാ കുന്നുകര, പിന്നെ അടുവാശ്ശേരി വഴി ആലുവ.”','East from Chalakka to Kunnukara, then via Aduvassery to Aluva.'],
+  bye:['“ശരി, സൂക്ഷിച്ച് ഓടിക്കണേ. മഴയത്ത് റോഡ് വഴുക്കും ട്ടോ.”','Alright, ride carefully. The road is slippery in rain.']},
+ {match:'കൂട്ടുകാരൻ',ava:'🧑',more:[['“ഡാ, വൈകുന്നേരം ബിസ്മില്ലയിൽ ചായ കുടിക്കാൻ വരുന്നോ?”','Hey, coming for tea at Bismillah in the evening?'],
+   ['“നമ്മുടെ കുന്നുകര പാടം കണ്ടോ? മഴയിൽ സൂപ്പറാ ഡാ!”','Did you see our Kunnukara paddy? Super in the rain!']],
+  route:['“കിഴക്കോട്ട് പോയാ അടുവാശ്ശേരി, ചെങ്ങമനാട്, പിന്നെ ആലുവ. പടിഞ്ഞാറോട്ട് പറവൂർ.”','East to Aduvassery, Chengamanad, then Aluva. West to Paravur.'],
+  bye:['“ശരി ഡാ, പിന്നെ കാണാട്ടോ!”','Alright da, see you later!']},
+ {match:'സുഹൃത്ത്',ava:'🧑',more:[['“ഹോട്ടലിലെ ചായയും ബോണ്ടയും സൂപ്പറാ ഡാ, ഒന്ന് കഴിച്ച് നോക്ക്.”','The hotel tea and bonda are super, da. Try it.'],
+   ['“മഴ നിന്നാ ഫുട്ബോൾ കളിക്കാൻ പോകാം ഡാ.”','When the rain stops, let us play football.']],
+  route:['“നേരെ പോയാ കുന്നുകര ടൗൺ, അവിടുന്ന് എല്ലായിടത്തേക്കും വഴിയുണ്ട്.”','Straight to Kunnukara town, roads to everywhere from there.'],
   bye:['“ശരി ഡാ, വിളിക്കണേ!”','Alright da, call me!']},
  {match:'വിദ്യാർത്ഥി',ava:'🎒',more:[['“ഇന്ന് പരീക്ഷയാ ചേട്ടാ, കുറച്ച് ടെൻഷൻ ഉണ്ട്.”','Exam today, chetta. A little tension.'],
-   ['“ബസ് വന്നില്ലെങ്കിൽ ഓട്ടോ പിടിക്കണം, പൈസ കുറവാ.”','If the bus does not come I must take an auto, money is low.']],
-  route:['“MES കോളേജ് കുന്നുകരയിൽ തന്നെയാ ചേട്ടാ, നേരെ പോയാൽ മതി.”','MES College is in Kunnukara itself, just go straight.'],
-  bye:['“ശരി ചേട്ടാ, നന്ദി!”','Alright chetta, thank you!']},
- {match:'ഓട്ടോ',ava:'🛺',more:[['“മഴയത്ത് ഓട്ടം കുറവാ മോനേ, ആളുകൾ വീട്ടിലാ.”','Fewer trips in the rain, son. People stay home.'],
-   ['“ആലുവ മെട്രോയിൽ നിന്ന് ഒരുപാട് ആളുകൾ വരും.”','Many people come from Aluva Metro.']],
-  route:['“അയ്യൂരിൽ നിന്ന് തെക്കോട്ട് അടുവാശ്ശേരി, പിന്നെ നേരെ ആലുവ ടൗൺ.”','South from Ayroor to Aduvassery, then straight to Aluva town.'],
+   ['“ബസ് വന്നില്ലെങ്കിൽ ഓട്ടോ പിടിക്കണം, കയ്യിൽ പൈസ കുറവാ.”','If the bus does not come I must take an auto, money is low.']],
+  route:['“MES കോളേജ് കുന്നുകരയിൽ തന്നെയാ ചേട്ടാ, നേരെ പോയാ മതി.”','MES College is in Kunnukara itself, just go straight.'],
+  bye:['“ശരി ചേട്ടാ, നന്ദി ട്ടോ!”','Alright chetta, thank you!']},
+ {match:'ഓട്ടോ',ava:'🛺',more:[['“മഴയത്ത് ഓട്ടം കുറവാ മോനേ, ആളുകൾ എല്ലാം വീട്ടിലാ.”','Fewer trips in the rain, son. People stay home.'],
+   ['“ആലുവ മെട്രോയിൽ നിന്ന് ഒരുപാട് ആളുകൾ വരും മോനേ.”','Many people come from Aluva Metro, son.']],
+  route:['“അയ്യൂരിൽ നിന്ന് തെക്കോട്ട് പോയാ അടുവാശ്ശേരി, പിന്നെ നേരെ ആലുവ ടൗൺ.”','South from Ayroor to Aduvassery, then straight to Aluva town.'],
   bye:['“ശരി മോനേ, യാത്ര സുഖമാകട്ടെ!”','Alright son, have a good journey!']},
  {match:'കണ്ടക്ടർ',ava:'🚌',more:[['“KSRTC ബസിൽ ടിക്കറ്റ് എടുക്കാൻ മറക്കരുത് മോനേ.”','Do not forget to take a ticket in the KSRTC bus, son.'],
    ['“മഴയത്ത് ബസ് പതുക്കെയാ ഓടുന്നത്, സുരക്ഷയാ പ്രധാനം.”','Buses go slowly in rain, safety first.']],
-  route:['“ആലുവ സ്റ്റാൻഡിൽ നിന്ന് പറവൂരിലേക്ക് കുന്നുകര വഴിയാ ബസ്.”','From Aluva stand to Paravur, the bus goes via Kunnukara.'],
-  bye:['“ശരി മോനേ, അടുത്ത ബസിൽ കാണാം.”','Alright son, see you in the next bus.']},
- {match:'മീൻകാരൻ',ava:'🐟',more:[['“പെരിയാറിലെ മീൻ രുചി വേറെയാ മോനേ, ഒന്ന് വാങ്ങി നോക്കൂ.”','Periyar fish tastes special, son. Buy and try.'],
-   ['“മണപ്പുറത്ത് വൈകുന്നേരം നല്ല കാറ്റാ.”','Nice breeze at Manappuram in the evening.']],
-  route:['“മണപ്പുറത്ത് നിന്ന് ടൗണിലേക്ക് നേരെ, മെട്രോ സ്റ്റേഷൻ അടുത്താ.”','Straight from Manappuram to town, metro station is near.'],
+  route:['“ആലുവ സ്റ്റാൻഡിൽ നിന്ന് പറവൂരിലേക്ക് കുന്നുകര വഴിയാ ബസ് പോകുന്നത്.”','From Aluva stand to Paravur, the bus goes via Kunnukara.'],
+  bye:['“ശരി മോനേ, അടുത്ത ബസിൽ കാണാട്ടോ.”','Alright son, see you in the next bus.']},
+ {match:'മീൻകാരൻ',ava:'🐟',more:[['“പെരിയാറിലെ മീൻ രുചി വേറെയാ മോനേ, ഒന്ന് വാങ്ങി നോക്ക്.”','Periyar fish tastes special, son. Buy and try.'],
+   ['“മണപ്പുറത്ത് വൈകുന്നേരം നല്ല കാറ്റാ മോനേ.”','Nice breeze at Manappuram in the evening, son.']],
+  route:['“മണപ്പുറത്ത് നിന്ന് ടൗണിലേക്ക് നേരെ പോയാ മതി, മെട്രോ സ്റ്റേഷൻ അടുത്താ.”','Straight from Manappuram to town, metro station is near.'],
   bye:['“ശരി മോനേ, മീൻ വേണമെങ്കിൽ വരണേ!”','Alright son, come if you want fish!']},
  {match:'കടക്കാരൻ',ava:'🏪',more:[['“സാധനങ്ങൾ എല്ലാം പുതിയതാ മോനേ, വിലയും കുറവാ.”','All items are fresh, son, and prices are low.'],
-   ['“മഴയത്ത് കടയിൽ ചായ കുടിക്കാൻ ആളുകൾ വരും.”','People come to the shop for tea in the rain.']],
-  route:['“ഇവിടെ നിന്ന് നേരെ പോയാൽ അടുത്ത ടൗൺ എത്തും മോനേ.”','Go straight from here and you will reach the next town, son.'],
+   ['“മഴയത്ത് കടയിൽ ചായ കുടിക്കാൻ ആളുകൾ വരും മോനേ.”','People come to the shop for tea in the rain, son.']],
+  route:['“ഇവിടുന്ന് നേരെ പോയാ അടുത്ത ടൗൺ എത്തും മോനേ.”','Go straight from here and you will reach the next town, son.'],
   bye:['“ശരി മോനേ, വീണ്ടും വരണേ!”','Alright son, come again!']},
- {match:'ഉപഭോക്താവ്',ava:'🛍️',more:[['“വീട്ടിലേക്ക് സാധനങ്ങൾ വാങ്ങാൻ വന്നതാ, മഴ കാരണം വൈകി.”','Came to buy things for home, delayed by rain.'],
-   ['“ഈ കടയിലെ ചായ നല്ലതാ.”','Tea in this shop is good.']],
-  route:['“റോഡിലൂടെ നേരെ പോയാൽ ടൗൺ എത്തും.”','Go straight along the road to reach town.'],
-  bye:['“ശരി, പിന്നെ കാണാം.”','Alright, see you later.']},
- {match:'വീട്ടമ്മ',ava:'🏠',more:[['“ഇരിക്കൂ മോനേ, ചായ എടുത്ത് വരാം. പഴംപൊരിയും ഉണ്ട്.”','Sit down son, I will bring tea. Pazhampori too.'],
-   ['“മഴയത്ത് നനഞ്ഞ് വന്നതല്ലേ, തോർത്ത് തരാം.”','You came wet in the rain, I will give a towel.']],
-  route:['“വീട്ടിൽ നിന്ന് റോഡിലേക്ക് ഇറങ്ങിയാൽ നേരെ ടൗണിലേക്ക് പോകാം.”','From the house to the road, straight to town.'],
-  bye:['“ശരി മോനേ, ഇനിയും വരണേ. സൂക്ഷിച്ച് പോകൂ.”','Alright son, come again. Go carefully.']},
+ {match:'ഉപഭോക്താവ്',ava:'🛍️',more:[['“വീട്ടിലേക്ക് സാധനങ്ങൾ വാങ്ങാൻ വന്നതാ, മഴ കാരണം കുറച്ച് വൈകി.”','Came to buy things for home, delayed a bit by rain.'],
+   ['“ഈ കടയിലെ ചായ നല്ലതാ ട്ടോ.”','Tea in this shop is good.']],
+  route:['“റോഡിലൂടെ നേരെ പോയാ ടൗൺ എത്തും.”','Go straight along the road to reach town.'],
+  bye:['“ശരി, പിന്നെ കാണാട്ടോ.”','Alright, see you later.']},
+ {match:'വീട്ടമ്മ',ava:'🏠',more:[['“ഇരിക്ക് മോനേ, ചായ എടുത്ത് വരാം. പഴംപൊരിയും ഉണ്ട്.”','Sit down son, I will bring tea. Pazhampori too.'],
+   ['“മഴയത്ത് നനഞ്ഞ് വന്നതല്ലേ മോനേ, തോർത്ത് തരാം.”','You came wet in the rain, son. I will give a towel.']],
+  route:['“വീട്ടിൽ നിന്ന് റോഡിലേക്ക് ഇറങ്ങിയാ നേരെ ടൗണിലേക്ക് പോകാം.”','From the house to the road, straight to town.'],
+  bye:['“ശരി മോനേ, ഇനിയും വരണേ. സൂക്ഷിച്ച് പോയ്‌ക്കോ.”','Alright son, come again. Go carefully.']},
  {match:'അച്ഛൻ',ava:'👴',more:[['“പണ്ട് ഞങ്ങൾ നടന്നാ പറവൂരിലേക്ക് പോയിരുന്നത് മോനേ.”','Long ago we walked to Paravur, son.'],
-   ['“മഴക്കാലത്ത് പാടത്ത് വെള്ളം കയറുന്നത് പതിവാ.”','Water rising in the paddy in monsoon is normal.']],
-  route:['“റോഡിലൂടെ നേരെ പോയാൽ ടൗൺ, അവിടെ നിന്ന് ബസ് കിട്ടും.”','Straight along the road to town, bus from there.'],
+   ['“മഴക്കാലത്ത് പാടത്ത് വെള്ളം കയറുന്നത് പതിവാ മോനേ.”','Water rising in the paddy in monsoon is normal, son.']],
+  route:['“റോഡിലൂടെ നേരെ പോയാ ടൗൺ, അവിടുന്ന് ബസ് കിട്ടും.”','Straight along the road to town, bus from there.'],
   bye:['“ശരി മോനേ, ദൈവം കാക്കട്ടെ.”','Alright son, God bless you.']},
- {match:'അപ്പൂപ്പൻ',ava:'👴',more:[['“അന്ന് ബസ് ഒന്നുമില്ല മോനേ, വള്ളത്തിലാ യാത്ര.”','No buses then, son. Travel was by boat.'],
-   ['“പെരിയാർ നിറഞ്ഞൊഴുകുന്നത് കാണാൻ നല്ല ഭംഗിയാ.”','The Periyar in full flow is beautiful to see.']],
-  route:['“നേരെ പോയാൽ ടൗൺ എത്തും മോനേ, വഴി തെറ്റില്ല.”','Go straight to town, son. You will not lose the way.'],
+ {match:'അപ്പൂപ്പൻ',ava:'👴',more:[['“അന്ന് ബസ് ഒന്നുമില്ല മോനേ, വള്ളത്തിലായിരുന്നു യാത്ര.”','No buses then, son. Travel was by boat.'],
+   ['“പെരിയാർ നിറഞ്ഞൊഴുകുന്നത് കാണാൻ നല്ല ഭംഗിയാ മോനേ.”','The Periyar in full flow is beautiful to see, son.']],
+  route:['“നേരെ പോയാ ടൗൺ എത്തും മോനേ, വഴി തെറ്റില്ല.”','Go straight to town, son. You will not lose the way.'],
   bye:['“ശരി മോനേ, സൂക്ഷിച്ച് പോകണേ.”','Alright son, go carefully.']},
  {match:'ചേച്ചി',ava:'👩',more:[['“വീട്ടിൽ കുട്ടികൾ കാത്തിരിക്കുന്നുണ്ട്, വേഗം എത്തണം.”','Children are waiting at home, must reach fast.'],
-   ['“മഴയത്ത് റോഡ് നിറയെ വെള്ളമാ.”','The road is full of water in the rain.']],
-  route:['“നേരെ പോയാൽ ടൗൺ, അവിടെ നിന്ന് ബസ് കിട്ടും മോനേ.”','Straight to town, bus from there, son.'],
-  bye:['“ശരി മോനേ, പിന്നെ കാണാം.”','Alright son, see you later.']},
+   ['“മഴയത്ത് റോഡ് നിറയെ വെള്ളമാ മോനേ.”','The road is full of water in the rain, son.']],
+  route:['“നേരെ പോയാ ടൗൺ, അവിടുന്ന് ബസ് കിട്ടും മോനേ.”','Straight to town, bus from there, son.'],
+  bye:['“ശരി മോനേ, പിന്നെ കാണാട്ടോ.”','Alright son, see you later.']},
  {match:'അമ്മ',ava:'👩',more:[['“വീട്ടിലേക്ക് സാധനങ്ങൾ വാങ്ങണം മോനേ.”','Must buy things for home, son.'],
-   ['“മഴ നനയാതെ സൂക്ഷിച്ച് പോകണേ.”','Go carefully without getting wet in the rain.']],
-  route:['“ബസ് സ്റ്റോപ്പ് അടുത്താ മോനേ, നേരെ പോയാൽ മതി.”','Bus stop is near, son. Just go straight.'],
-  bye:['“ശരി മോനേ, സൂക്ഷിച്ച് പോകൂ.”','Alright son, go carefully.']},
- {match:'ചേട്ടൻ',ava:'👨',more:[['“വണ്ടി പതുക്കെ ഓടിക്കണേ, റോഡിൽ കുഴിയുണ്ട്.”','Ride slowly, there are potholes on the road.'],
-   ['“മഴ കഴിഞ്ഞാൽ റോഡ് നന്നാക്കുമെന്ന് പറയുന്നു.”','They say the road will be repaired after the rain.']],
-  route:['“നേരെ പോയാൽ അടുത്ത ടൗൺ, വഴി എളുപ്പമാ.”','Straight to the next town, the way is easy.'],
-  bye:['“ശരി, പിന്നെ കാണാം!”','Alright, see you later!']}
+   ['“മഴ നനയാതെ സൂക്ഷിച്ച് പോകണേ മോനേ.”','Go carefully without getting wet in the rain, son.']],
+  route:['“ബസ് സ്റ്റോപ്പ് അടുത്താ മോനേ, നേരെ പോയാ മതി.”','Bus stop is near, son. Just go straight.'],
+  bye:['“ശരി മോനേ, സൂക്ഷിച്ച് പോയ്‌ക്കോ.”','Alright son, go carefully.']},
+ {match:'ചേട്ടൻ',ava:'👨',more:[['“വണ്ടി പതുക്കെ ഓടിക്കണേ, റോഡിൽ കുഴിയുണ്ട് ട്ടോ.”','Ride slowly, there are potholes on the road.'],
+   ['“മഴ കഴിഞ്ഞാ റോഡ് നന്നാക്കുമെന്ന് പറയുന്നു.”','They say the road will be repaired after the rain.']],
+  route:['“നേരെ പോയാ അടുത്ത ടൗൺ, വഴി എളുപ്പമാ.”','Straight to the next town, the way is easy.'],
+  bye:['“ശരി, പിന്നെ കാണാട്ടോ!”','Alright, see you later!']}
 ];
 var GENERIC_MORE=[
- ['“മഴ ഇങ്ങനെ പെയ്താൽ പാടത്ത് വെള്ളം കയറും മോനേ.”','If rain continues, water will rise in the paddy.'],
- ['“നമ്മുടെ നാട് നല്ലതാ, പച്ചപ്പും പുഴയും എല്ലാം ഉണ്ട്.”','Our land is good, greenery and river, everything.'],
- ['“ചായ കുടിച്ചിട്ട് പോകൂ, തണുപ്പത്ത് നല്ലതാ.”','Have tea before going, good in this cold.'],
- ['“റോഡിൽ സൂക്ഷിക്കണേ, വണ്ടികൾ വേഗത്തിലാ.”','Be careful on the road, vehicles are fast.']
+ ['“മഴ ഇങ്ങനെ പെയ്താ പാടത്ത് വെള്ളം കയറും മോനേ.”','If rain continues like this, water will rise in the paddy.'],
+ ['“നമ്മുടെ നാട് നല്ലതാ മോനേ, പച്ചപ്പും പുഴയും എല്ലാം ഉണ്ട്.”','Our land is good, son. Greenery and river, everything.'],
+ ['“ഒരു ചായ കുടിച്ചിട്ട് പോയ്‌ക്കോ, ഈ തണുപ്പത്ത് നല്ലതാ.”','Have a tea before going, good in this cold.'],
+ ['“റോഡിൽ സൂക്ഷിക്കണേ മോനേ, വണ്ടികൾ വേഗത്തിലാ.”','Be careful on the road, son. Vehicles are fast.']
 ];
 function dialogExtra(who){
   for(var i=0;i<DIALOG_EXTRA.length;i++)
     if(who.indexOf(DIALOG_EXTRA[i].match)>=0)return DIALOG_EXTRA[i];
   return {ava:'💬',more:GENERIC_MORE,
-    route:['“റോഡിലൂടെ നേരെ പോയാൽ ടൗൺ എത്തും മോനേ.”','Go straight along the road to reach town, son.'],
-    bye:['“ശരി മോനേ, പിന്നെ കാണാം!”','Alright son, see you later!']};
+    route:['“റോഡിലൂടെ നേരെ പോയാ ടൗൺ എത്തും മോനേ.”','Go straight along the road to reach town, son.'],
+    bye:['“ശരി മോനേ, പിന്നെ കാണാട്ടോ!”','Alright son, see you later!']};
 }
 var dlgEl=document.getElementById('dialog'),dlgWho=document.getElementById('dlgWho'),
   dlgAva=document.getElementById('dlgAva'),dlgLine=document.getElementById('dlgLine'),
   dlgCap=document.getElementById('dlgCap'),dlgChoices=document.getElementById('dlgChoices'),
   dlgSub=document.getElementById('dlgSub');
-var dlg={open:false,npc:null,extra:null,moreIdx:0,voice:true,timers:[],typing:null};
+var dlg={open:false,npc:null,extra:null,moreIdx:0,voice:true,timers:[],typing:null,currentML:'',currentFemale:false,skipLine:null};
 function dlgLater(fn,ms){dlg.timers.push(setTimeout(fn,ms));}
 function dlgClearTimers(){dlg.timers.forEach(clearTimeout);dlg.timers=[];}
-/* ---- SPOKEN Malayalam: real voice, not just captions ----
-   1) Malayalam (ml) voice if the phone has one -> speaks Malayalam script.
-   2) Otherwise Manglish transliteration spoken by an Indian/English voice,
-      so the dialogue is ALWAYS heard aloud, never silent. */
-var cachedVoices=[];
+/* ---- SPOKEN Malayalam: natural conversation voice, not captions ----
+   1) A real Malayalam (ml-IN) voice when the device has one: Malayalam
+      script, natural rate, pitch left (almost) untouched so it sounds
+      like a person, not a chipmunk/robot.
+   2) No ml voice: careful Manglish (spoken-form spelling) read by the
+      best Indian-English voice, so dialogue is still heard correctly.
+   One line at a time, sentence by sentence with breath pauses; a new
+   line cleanly replaces the old one (never overlaps). */
+var cachedVoices=[],voicesReady=false;
 function refreshVoices(){
   try{cachedVoices=window.speechSynthesis?speechSynthesis.getVoices():[];}catch(e){cachedVoices=[];}
+  if(cachedVoices.length)voicesReady=true;
   return cachedVoices;
 }
 if(window.speechSynthesis){
   refreshVoices();
-  try{speechSynthesis.addEventListener('voiceschanged',refreshVoices);}catch(e){
-    try{speechSynthesis.onvoiceschanged=refreshVoices;}catch(e2){}
+  var onVoices=function(){refreshVoices();if(pendingSpeak)pendingSpeak();};
+  try{speechSynthesis.addEventListener('voiceschanged',onVoices);}catch(e){
+    try{speechSynthesis.onvoiceschanged=onVoices;}catch(e2){}
   }
 }
-function pickVoice(){
+var FEMALE_VOICE=/female|woman|sobhana|veena|lekha|priya|ananya|kavya|meera|divya|asha|sangeeta|heera|kalpana|zira|zira|neerja|swara/i;
+var MALE_VOICE=/\bmale\b|\bman\b|midhun|ravi|arjun|mohan|hemant|prabhat|david|valluvar/i;
+function voiceScore(v,female){
+  var lang=(v.lang||'').toLowerCase(),name=(v.name||''),score=0;
+  if(/^ml/.test(lang))score+=200;
+  else if(lang==='en-in')score+=90;
+  else if(/^hi/.test(lang))score+=45;
+  else if(/^(ta|kn|te)/.test(lang))score+=25;
+  else if(/^en/.test(lang))score+=30;
+  else return -1000;
+  if(/natural|neural|premium|enhanced/i.test(name))score+=35; /* human-sounding engines first */
+  if(/google/i.test(name))score+=22;
+  if(/microsoft/i.test(name))score+=10;
+  if(v.localService)score+=6;
+  if(/espeak|festival|compact|eloquence/i.test(name))score-=60; /* robotic engines last */
+  if(female&&FEMALE_VOICE.test(name))score+=28;
+  if(!female&&MALE_VOICE.test(name))score+=28;
+  if(female&&MALE_VOICE.test(name))score-=18;
+  if(!female&&FEMALE_VOICE.test(name))score-=18;
+  return score;
+}
+function pickVoice(female){
+  var vs=cachedVoices.length?cachedVoices:refreshVoices(),best=null,bs=-1e9;
+  for(var i=0;i<vs.length;i++){
+    var sc=voiceScore(vs[i],female);
+    if(sc>bs){bs=sc;best=vs[i];}
+  }
+  return bs>-1000?best:null;
+}
+function hasMLVoice(){
   var vs=cachedVoices.length?cachedVoices:refreshVoices();
-  if(!vs.length)return null;
-  var prefs=[/^ml/i,/^en[-_]IN/i,/^hi/i,/^(ta|kn|te)/i,/^en/i];
-  for(var p=0;p<prefs.length;p++)
-    for(var i=0;i<vs.length;i++)
-      if(prefs[p].test(vs[i].lang||''))return vs[i];
-  return vs[0];
+  for(var i=0;i<vs.length;i++)if(/^ml/i.test(vs[i].lang||''))return true;
+  return false;
+}
+/* Written Malayalam -> how people actually say it (speech only). */
+var SPOKEN_FORM=[
+ [/എന്താ വേണ്ടത്/g,'എന്താ വേണ്ടേ'],[/എന്താണ്/g,'എന്താ'],[/അതാണ്/g,'അതാ'],
+ [/ഇതാണ്/g,'ഇതാ'],[/പോകണം/g,'പോണം'],[/പോകൂ/g,'പോയ്‌ക്കോ'],
+ [/ഇരിക്കൂ/g,'ഇരിക്ക്'],[/കുടിക്കൂ/g,'കുടിച്ചോ'],[/കഴിക്കൂ/g,'കഴിച്ചോ'],
+ [/കൊടുക്കൂ/g,'കൊടുത്തേക്ക്'],[/നോക്കൂ/g,'നോക്ക്'],[/പറയൂ/g,'പറ'],
+ [/വരൂ/g,'വാ'],[/പിന്നെ കാണാം/g,'പിന്നെ കാണാട്ടോ'],[/ശരി മോനേ/g,'ശരി ശരി മോനേ']
+];
+function spokenText(clean,isML){
+  var t=' '+clean+' ';
+  SPOKEN_FORM.forEach(function(p){t=t.replace(p[0],p[1]);});
+  t=t.replace(/→/g,', ').replace(/[—–·]/g,', ').replace(/…/g,'. ');
+  t=t.replace(/₹\s*(\d+)/g,isML?'$1 രൂപ':'$1 rupees');
+  t=t.replace(/(\d+)\s*km\b/gi,isML?'$1 കിലോമീറ്റർ':'$1 kilometre');
+  t=t.replace(/(\d+)\s*kg\b/gi,isML?'$1 കിലോ':'$1 kilo');
+  t=t.replace(/SNIMS-ലേക്ക്/g,isML?'എസ് എൻ ഐ എം എസ്സിലേക്ക്':'S N I M S ilekku')
+     .replace(/SNIMS-ൽ/g,isML?'എസ് എൻ ഐ എം എസ്സിൽ':'S N I M S il');
+  var abbr=isML?{'SNIMS':'എസ് എൻ ഐ എം എസ്','KSRTC':'കെ എസ് ആർ ടി സി','MES':'എം ഇ എസ്'}
+               :{'SNIMS':'S N I M S','KSRTC':'K S R T C','MES':'M E S'};
+  Object.keys(abbr).forEach(function(k){
+    t=t.replace(new RegExp('\\b'+k+'\\b','g'),abbr[k]);
+  });
+  if(isML){ /* English words a Malayalam voice would mangle */
+    var en={'delivery':'ഡെലിവറി','super':'സൂപ്പർ','ready':'റെഡി','hotel':'ഹോട്ടൽ',
+      'bus':'ബസ്','metro':'മെട്രോ','save':'സേവ്','mission':'മിഷൻ','shift':'ഷിഫ്റ്റ്',
+      'space':'സ്പേസ്','free':'ഫ്രീ','ride':'റൈഡ്','tea':'ചായ','phone':'ഫോൺ',
+      'auto':'ഓട്ടോ','car':'കാർ','bike':'ബൈക്ക്','stand':'സ്റ്റാൻഡ്','town':'ടൗൺ',
+      'station':'സ്റ്റേഷൻ','college':'കോളേജ്','class':'ക്ലാസ്','duty':'ഡ്യൂട്ടി'};
+    Object.keys(en).forEach(function(k){
+      t=t.replace(new RegExp('\\b'+k+'\\b','gi'),en[k]);
+    });
+    t=t.replace(/\bF\b/g,'എഫ്');
+  }
+  t=t.replace(/\s+/g,' ').replace(/\s+([,.!?])/g,'$1')
+     .replace(/([.!?])\1+/g,'$1').replace(/,\s*([.!?])/g,'$1').trim();
+  if(t&&!/[.!?]$/.test(t))t+='.';
+  return t;
 }
 var ML_VOWEL={'അ':'a','ആ':'aa','ഇ':'i','ഈ':'ee','ഉ':'u','ഊ':'oo','ഋ':'ri','എ':'e','ഏ':'e','ഐ':'ai','ഒ':'o','ഓ':'o','ഔ':'au'};
 var ML_CONS={'ക':'k','ഖ':'kh','ഗ':'g','ഘ':'gh','ങ':'ng','ച':'ch','ഛ':'chh','ജ':'j','ഝ':'jh','ഞ':'nj',
  'ട':'t','ഠ':'tt','ഡ':'d','ഢ':'ddh','ണ':'n','ത':'th','ഥ':'thh','ദ':'d','ധ':'dh','ന':'n',
- 'പ':'p','ഫ':'ph','ബ':'b','ഭ':'bh','മ':'m','യ':'y','ര':'r','ല':'l','വ':'v',
+ 'പ':'p','ഫ':'f','ബ':'b','ഭ':'bh','മ':'m','യ':'y','ര':'r','ല':'l','വ':'v',
  'ശ':'sh','ഷ':'sh','സ':'s','ഹ':'h','ള':'l','ഴ':'zh','റ':'r'};
-var ML_SIGN={'ാ':'aa','ി':'i','ീ':'ee','ു':'u','ൂ':'oo','ൃ':'ri','െ':'e','േ':'e','ൈ':'ai','ൊ':'o','ോ':'o','ൗ':'au'};
+var ML_SIGN={'ാ':'aa','ി':'i','ീ':'ee','ു':'u','ൂ':'oo','ൃ':'ri','െ':'e','േ':'e','ൈ':'ai','ൊ':'o','ോ':'o','ൗ':'au','ൌ':'au'};
 var ML_CHILLU={'ൺ':'n','ൻ':'n','ർ':'r','ൽ':'l','ൾ':'l','ൿ':'k'};
-function manglish(text){
-  var out='',chars=Array.from(String(text));
+/* Words an Indian-English voice must hear spelled the spoken way. */
+var MANGLISH_WORDS={
+ 'മോനേ':'mone','മോൻ':'mon','ചേട്ടാ':'chetta','ചേട്ടൻ':'chettan','ചേച്ചി':'chechi',
+ 'അമ്മൂമ്മ':'ammoomma','അമ്മ':'amma','അച്ഛൻ':'achan','അപ്പൂപ്പൻ':'appooppan','അമ്മാവൻ':'ammaavan',
+ 'ഉണ്ട്':'undu','ഇല്ല':'illa','വേണം':'venam','വേണ്ട':'venda','പോണം':'ponam',
+ 'പോയ്‌ക്കോ':'poykko','പോയ്‌ക്കോട്ടെ':'poykkotte','വാ':'vaa','ശരി':'shari','നന്ദി':'nandi',
+ 'അയ്യോ':'ayyo','ആഹാ':'aaha','എന്താ':'enthaa','എങ്ങനെയാ':'enganeyaa','എവിടെയാ':'evideyaa',
+ 'ചായ':'chaaya','കട്ടൻ':'kattan','പഴംപൊരി':'pazhampori','ബോണ്ട':'bonda','ബിസ്മില്ല':'Bismillah',
+ 'ഹോട്ടൽ':'hotel','കട':'kada','കടക്കാരൻ':'kadakkaaran','വീട്':'veedu','വീട്ടിൽ':'veettil',
+ 'വീട്ടമ്മ':'veettamma','മഴ':'mazha','മഴയത്ത്':'mazhayathu','വണ്ടി':'vandi','റോഡ്':'road',
+ 'റോഡിൽ':'roadil','ബസ്':'bus','ഓട്ടോ':'auto','മെട്രോ':'metro','ടൗൺ':'town',
+ 'സ്റ്റാൻഡ്':'stand','സ്റ്റേഷൻ':'station','കോളേജ്':'college','ക്ലാസ്':'class','ഡ്യൂട്ടി':'duty',
+ 'സൂപ്പർ':'super','റെഡി':'ready','സൂക്ഷിച്ച്':'sookshichu','പതുക്കെ':'pathukke',
+ 'ഓടിക്കണേ':'odikkane','പോകണേ':'pokane','വരണേ':'varane','കാണാട്ടോ':'kaanatto',
+ 'കുന്നുകര':'Kunnukara','കുന്നുകരയിൽ':'Kunnukarayil','കുന്നുകരയിലേക്ക്':'Kunnukarayilekku',
+ 'പറവൂർ':'Paravur','പറവൂരിലേക്ക്':'Paravurilekku','ആലുവ':'Aluva','ആലുവയ്ക്ക്':'Aluvaykku',
+ 'ആലുവാക്കാരൻ':'Aluvakkaaran','ആലുവാക്കാരാ':'Aluvakkaaraa','വയൽക്കര':'Vayalkara',
+ 'അടുവാശ്ശേരി':'Aduvassery','അയ്യൂർ':'Ayroor','ചാലക്ക':'Chalakka','ചെങ്ങമനാട്':'Chengamanad',
+ 'മണപ്പുറം':'Manappuram','മണപ്പുറത്ത്':'Manappurathu','പെരിയാർ':'Periyar','പെരിയാറിലെ':'Periyarile',
+ 'മഞ്ഞളി':'Manjaly','കരിമീൻ':'karimeen','മീൻ':'meen','പാടം':'paadam','പാടത്ത്':'paadathu',
+ 'തോട്':'thodu','തോട്ടിൽ':'thottil','കപ്പേള':'Kappela','പള്ളി':'palli','ക്ഷേത്രം':'kshethram',
+ 'ദൈവം':'daivam','കാക്കട്ടെ':'kaakkatte','പൈസ':'paisa','രൂപ':'rupees','സാധനം':'saadhanam',
+ 'സാധനങ്ങൾ':'saadhanangal','മരുന്ന്':'marunnu','നഴ്‌സ്':'nurse','കൂട്ടുകാരൻ':'koottukaaran',
+ 'സുഹൃത്ത്':'suhruthu','വിദ്യാർത്ഥി':'vidyaarthi','കണ്ടക്ടർ':'conductor','മീൻകാരൻ':'meenkaaran',
+ 'ഉപഭോക്താവ്':'upabhokthaavu','യാത്രക്കാരി':'yaathrakkaari','നാട്ടുകാരൻ':'naattukaaran',
+ 'പോലീസ്':'police','ഡാ':'daa','ട്ടോ':'tto','ഇവിടുന്ന്':'ividunnu','അവിടുന്ന്':'avidunnu','ഹോൺ':'horn','ബ്രേക്ക്':'brake','കിലോമീറ്റർ':'kilometre','കിലോ':'kilo'
+};
+function manglishWord(word){
+  if(MANGLISH_WORDS[word])return MANGLISH_WORDS[word];
+  var chars=Array.from(word),out='';
   for(var i=0;i<chars.length;i++){
-    var c=chars[i];
+    var c=chars[i],next=chars[i+1],next2=chars[i+2];
+    /* റ്റ = tta, ന്റ = nte (എന്റെ) */
+    if(c==='റ'&&next==='്'&&next2==='റ'){out+='tta';i+=2;
+      if(chars[i+1]&&ML_SIGN[chars[i+1]]){out=out.slice(0,-1)+ML_SIGN[chars[i+1]];i++;}
+      continue;}
+    if(c==='ന'&&next==='്'&&next2==='റ'){out+='nte';i+=2;
+      if(chars[i+1]&&ML_SIGN[chars[i+1]]){out=out.slice(0,-1)+ML_SIGN[chars[i+1]];i++;}
+      continue;}
+    /* nasal + stop voices the stop: ങ്ക=nga ഞ്ച=nja ണ്ട=nda മ്പ=mba */
+    var nasalPair={'ങക':'nga','ഞച':'nja','ണട':'nda','മപ':'mba','നദ':'nda'}[c+(next2||'')];
+    if(nasalPair&&next==='്'){out+=nasalPair;i+=2;
+      if(chars[i+1]&&ML_SIGN[chars[i+1]]){out=out.slice(0,-1)+ML_SIGN[chars[i+1]];i++;}
+      else if(chars[i+1]==='്'){out=out.slice(0,-1);i++;
+        if(i>=chars.length-1&&chars[i+1]!=='‌')out+='u';} /* ഉണ്ട് = undu */
+      continue;}
     if(ML_CONS[c]){
-      var next=chars[i+1];
-      if(next&&ML_SIGN[next]){out+=ML_CONS[c]+ML_SIGN[next];i++;}
-      else if(next==='്'){out+=ML_CONS[c];i++;}
-      else out+=ML_CONS[c]+'a';
+      var cons=ML_CONS[c];
+      if(c==='ട'&&next!=='്'&&/[aeiou]$/.test(out))cons='d'; /* ചൂടോടെ=choodode, ഓടി=odi */
+      if(next&&ML_SIGN[next]){out+=cons+ML_SIGN[next];i++;}
+      else if(next==='്'){
+        /* digraph geminate said once: കഴിഞ്ഞ്=kazhinju, എത്തി=ethi */
+        if(!(next2===c&&cons.length>1))out+=cons;
+        i++;
+        /* word-final half-u: അത്=athu, കഴിഞ്ഞ്=kazhinju; chillu (ന്‍) gets none */
+        if(i>=chars.length-1&&chars[i+1]!=='‌'&&chars[i+1]!=='‍')out+='u';
+      }
+      else out+=cons+'a';
     }
     else if(ML_VOWEL[c])out+=ML_VOWEL[c];
     else if(ML_CHILLU[c])out+=ML_CHILLU[c];
@@ -7944,65 +8071,128 @@ function manglish(text){
     else if(c==='്'||c==='‌'||c==='‍'){}
     else out+=c;
   }
-  return out.replace(/\s+/g,' ').trim();
+  return out;
 }
-var speechUnlocked=false,speakTimer=null,resumeTimer=null;
+function manglish(text){
+  return String(text).split(/(\s+)/).map(function(tok){
+    if(!tok||/^\s+$/.test(tok))return tok;
+    var m=tok.match(/^([^\u0D00-\u0D7F]*)([\u0D00-\u0D7F‌‍]+)([^\u0D00-\u0D7F]*)$/);
+    if(!m)return tok;
+    return m[1]+manglishWord(m[2])+m[3];
+  }).join('').replace(/\s+/g,' ').trim();
+}
+var speechUnlocked=false,speakGen=0,speakTimers=[],pendingSpeak=null;
+function speakLater(fn,ms){var t=setTimeout(fn,ms);speakTimers.push(t);return t;}
+function clearSpeakTimers(){speakTimers.forEach(clearTimeout);speakTimers=[];}
+function duckAudio(on){
+  window.__speaking=on;
+  if(window.__rainGain)
+    window.__rainGain.gain.value=on?0.008:((typeof rainOn!=='undefined'&&rainOn)?0.032:0);
+}
 function unlockSpeech(){
+  refreshVoices();
   if(speechUnlocked||!window.speechSynthesis)return;
-  speechUnlocked=true;refreshVoices();
-  try{
+  speechUnlocked=true;
+  try{ /* silent primer inside the tap, so later auto-speech is allowed */
     var u=new SpeechSynthesisUtterance(' ');
-    u.volume=0;u.rate=2;speechSynthesis.speak(u);
+    u.volume=0;u.rate=1;speechSynthesis.speak(u);
   }catch(e){}
 }
-function speakML(text,female){
-  if(typeof dlg!=='undefined'&&dlg&&!dlg.voice)return;
-  if(!window.speechSynthesis)return;
-  var clean=String(text).replace(/[“”"]/g,'')
-    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,'').replace(/\s+/g,' ').trim();
-  if(!clean)return;
-  var voice=pickVoice();
-  var isML=voice&&/^ml/i.test(voice.lang||'');
-  var say=isML?clean:manglish(clean);
-  if(!say)return;
-  function doSpeak(){
-    try{
-      var u=new SpeechSynthesisUtterance(say);
-      if(voice){u.voice=voice;u.lang=voice.lang;}
-      else u.lang='ml-IN';
-      u.volume=1;                       /* clear, full volume */
-      u.rate=isML?0.95:0.92;
-      u.pitch=female?1.18:0.92;
-      window.__speaking=true;
-      if(window.__rainGain)window.__rainGain.gain.value=0.01; /* duck rain */
-      u.onend=u.onerror=function(){
-        window.__speaking=false;
-        if(window.__rainGain)window.__rainGain.gain.value=(typeof rainOn!=='undefined'&&rainOn)?0.032:0;
-        if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null;}
-      };
-      window.__utt=u;                   /* keep ref: Chrome GC bug */
-      speechSynthesis.resume();
-      speechSynthesis.speak(u);
-      if(resumeTimer)clearInterval(resumeTimer);
-      resumeTimer=setInterval(function(){   /* Chrome long-utterance pause bug */
-        try{if(speechSynthesis.speaking)speechSynthesis.resume();
-            else{clearInterval(resumeTimer);resumeTimer=null;}}catch(e){}
-      },4000);
-    }catch(e){window.__speaking=false;}
-  }
-  try{
-    if(speechSynthesis.speaking||speechSynthesis.pending){
-      speechSynthesis.cancel();         /* cancel+speak same tick drops it */
-      clearTimeout(speakTimer);
-      speakTimer=setTimeout(doSpeak,80);
-    }else doSpeak();
-  }catch(e){doSpeak();}
-}
+document.addEventListener('pointerdown',function(){unlockSpeech();},{passive:true});
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden)stopSpeak();
+});
 function stopSpeak(){
-  clearTimeout(speakTimer);
-  if(resumeTimer){clearInterval(resumeTimer);resumeTimer=null;}
-  window.__speaking=false;
+  speakGen++;pendingSpeak=null;clearSpeakTimers();duckAudio(false);
   try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
+}
+/* speakML(text, female, onDone) — auto-speaks one line, never overlaps.
+   onDone fires when the voice actually finishes (or safely times out),
+   so the next person only starts talking after this one is done. */
+function speakML(text,female,onDone){
+  var done=false;
+  function finish(){if(!done){done=true;if(onDone)onDone();}}
+  if(typeof dlg!=='undefined'&&dlg&&!dlg.voice){setTimeout(finish,60);return;}
+  if(!window.speechSynthesis){setTimeout(finish,60);return;}
+  var clean=String(text).replace(/[“”"]/g,'')
+    .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu,'')
+    .replace(/\s+/g,' ').trim();
+  if(!clean){finish();return;}
+  var gen=++speakGen;           /* supersede anything still talking */
+  pendingSpeak=null;clearSpeakTimers();
+  var wasSpeaking=false;
+  try{wasSpeaking=speechSynthesis.speaking||speechSynthesis.pending;
+      if(wasSpeaking)speechSynthesis.cancel();}catch(e){}
+  duckAudio(true);
+  var started=false;
+  function begin(){
+    if(started||gen!==speakGen)return;started=true;pendingSpeak=null;
+    var voice=pickVoice(female);
+    var isML=!!(voice&&/^ml/i.test(voice.lang||''));
+    var say=spokenText(clean,isML);
+    if(!isML)say=manglish(say);
+    if(!say){duckAudio(false);finish();return;}
+    /* sentence chunks: natural breath pauses, no rushed run-on */
+    var chunks=say.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[say];
+    chunks=chunks.map(function(c){return c.trim();}).filter(Boolean);
+    var merged=[];
+    chunks.forEach(function(c){
+      if(merged.length&&merged[merged.length-1].length<16)merged[merged.length-1]+=' '+c;
+      else merged.push(c);
+    });
+    chunks=merged;
+    var idx=0;
+    function next(){
+      if(gen!==speakGen)return;
+      if(idx>=chunks.length){duckAudio(false);finish();return;}
+      var chunk=chunks[idx++];
+      var advanced=false;
+      function advance(){
+        if(advanced||gen!==speakGen)return;advanced=true;
+        speakLater(next,idx<chunks.length?140:0); /* breath between sentences */
+      }
+      try{
+        var u=new SpeechSynthesisUtterance(chunk);
+        if(voice){u.voice=voice;u.lang=voice.lang;}
+        else u.lang='ml-IN';
+        u.volume=1;
+        /* natural conversation pace; pitch almost untouched */
+        u.rate=isML?0.94:0.90;
+        u.pitch=female?1.03:0.98;
+        window.__utt=u; /* keep ref: Chrome GC bug */
+        u.onend=advance;
+        u.onerror=function(e){
+          if(e&&(e.error==='canceled'||e.error==='interrupted'))return;
+          advance();
+        };
+        speechSynthesis.resume();
+        speechSynthesis.speak(u);
+        /* safety: some engines never fire onend */
+        speakLater(advance,Math.min(12000,chunk.length*110+2600));
+        /* Chrome long-utterance pause bug */
+        var iv=setInterval(function(){
+          if(gen!==speakGen||advanced){clearInterval(iv);return;}
+          try{if(speechSynthesis.speaking)speechSynthesis.resume();}catch(e){}
+        },5000);
+        speakTimers.push(iv);
+      }catch(e){advance();}
+    }
+    /* cancel+speak in the same tick drops the line on Chrome/iOS */
+    if(wasSpeaking)speakLater(next,90);else next();
+  }
+  if(!voicesReady){
+    /* first line must not fall back to a wrong voice while the
+       device voice list is still loading */
+    pendingSpeak=begin;
+    speakLater(begin,1100);
+    var polls=0;
+    (function poll(){
+      if(started||gen!==speakGen)return;
+      refreshVoices();
+      if(voicesReady){begin();return;}
+      if(++polls<10)speakLater(poll,120);
+    })();
+  }else begin();
 }
 /* funny mild scolding when the player creates problems */
 var SCOLD=[
@@ -8034,31 +8224,49 @@ function graphemes(text){
 }
 function dlgSay(who,ava,ml,en,female,done){
   dlgClearTimers();
+  if(dlg.typing){clearInterval(dlg.typing.iv);dlg.typing=null;}
   dlgWho.textContent=who;dlgAva.textContent=ava||'💬';
-  dlgSub.innerHTML='<span class="dot"></span>സംസാരിക്കുന്നു… · speaking';
+  dlg.currentML=ml;dlg.currentFemale=!!female;
+  var voiceOn=dlg.voice&&!!window.speechSynthesis;
+  dlgSub.innerHTML=voiceOn?'<span class="dot"></span>സംസാരിക്കുന്നു… · speaking'
+    :'ശബ്ദം ഓഫ് ആണ് · voice off — 🔊 അമർത്തൂ';
   dlgCap.textContent=en||'';dlgChoices.innerHTML='';
-  var parts=graphemes(ml),i=0;
-  dlg.typing={parts:parts,done:done};
+  var parts=graphemes(ml),i=0,typed=false,spoken=!voiceOn,finished=false;
   dlgLine.textContent='';
-  speakML(ml,female);
+  function maybeDone(){
+    if(finished||!typed||!spoken)return;finished=true;
+    dlg.typing=null;dlg.skipLine=null;
+    dlgSub.textContent='മറുപടി പറയൂ · choose a reply';
+    if(done)done();
+  }
+  function finishTyping(){
+    if(typed)return;typed=true;
+    clearInterval(iv);dlgLine.textContent=ml;maybeDone();
+  }
+  /* tap the line while talking = skip to the reply, like real chat */
+  dlg.skipLine=function(){
+    finishTyping();
+    if(!spoken){spoken=true;stopSpeak();maybeDone();}
+  };
+  dlg.typing={parts:parts,finish:finishTyping};
   var iv=setInterval(function(){
     i++;
     dlgLine.textContent=parts.slice(0,i).join('');
-    if(i%3===0&&AC)beep(female?520+Math.random()*160:300+Math.random()*110,.05,'triangle',.028);
+    /* soft blips only when voice is off — never over the real voice */
+    if(!voiceOn&&i%4===0&&AC)beep(female?520:320,.04,'triangle',.012);
     if(i>=parts.length)finishTyping();
-  },30);
+  },26);
   dlg.typing.iv=iv;
-  function finishTyping(){
-    clearInterval(iv);
-    dlgLine.textContent=ml;dlg.typing=null;
-    dlgSub.textContent='മറുപടി തിരഞ്ഞെടുക്കൂ · choose a reply';
-    if(done)done();
+  if(voiceOn){
+    speakML(ml,female,function(){spoken=true;maybeDone();});
+    /* never trap the player if a device voice hangs */
+    dlgLater(function(){spoken=true;maybeDone();},
+      Math.min(14000,parts.length*130+3500));
   }
-  dlg.typing.finish=finishTyping;
 }
 dlgLine.addEventListener('click',function(){
-  if(dlg.typing)dlg.typing.finish();
-  else if(dlg.npc)speakML(dlgLine.textContent,dlg.npc.female); /* tap line = hear again 🔊 */
+  if(dlg.skipLine&&(dlg.typing||window.__speaking)){dlg.skipLine();return;}
+  if(dlg.currentML)speakML(dlg.currentML,dlg.currentFemale); /* hear it again 🔊 */
 });
 function dlgShowChoices(list){
   dlgChoices.innerHTML='';
@@ -8072,13 +8280,13 @@ function dlgShowChoices(list){
 function npcChoices(first){
   var list=[];
   if(typeof insideVenue!=='undefined'&&insideVenue&&insideVenue.kind==='shop')
-    list.push({ml:'🛒 സാധനം വാങ്ങണം',kind:'buy'});
+    list.push({ml:'🛒 എനിക്ക് സാധനം വാങ്ങണം',kind:'buy'});
   if(dlg.npc&&dlg.npc.female&&!/അമ്മൂമ്മ|അമ്മ/.test(dlg.npc.who))
-    list.push({ml:'😊 ചേച്ചി, ചിരി സൂപ്പറാ! ചായ കുടിക്കാൻ വരുന്നോ?',kind:'flirt'});
-  if(first)list.push({ml:'ആഹാ, അങ്ങനെയാണോ? ഇനിയും പറയൂ 👂',kind:'more'});
-  else list.push({ml:'ഇനിയും പറയൂ 👂',kind:'more'});
-  list.push({ml:'വഴി ഒന്ന് പറഞ്ഞുതരാമോ? 🗺',kind:'route'});
-  list.push({ml:'ശരി, നന്ദി! ഞാൻ പോകട്ടെ 🙏',kind:'bye'});
+    list.push({ml:'😊 ചേച്ചി, ചിരി സൂപ്പറാ! ഒരു ചായ കുടിക്കാൻ വരുന്നോ?',kind:'flirt'});
+  if(first)list.push({ml:'ആഹാ, അങ്ങനെയാണോ? എന്നിട്ട്? 👂',kind:'more'});
+  else list.push({ml:'എന്നിട്ട്, പറ പറ 👂',kind:'more'});
+  list.push({ml:'ഇവിടുന്ന് വഴി എങ്ങനെയാ? 🗺',kind:'route'});
+  list.push({ml:'ശരി, നന്ദി ട്ടോ! ഞാൻ പോയ്‌ക്കോട്ടെ 🙏',kind:'bye'});
   return list;
 }
 function dlgChoose(c){
@@ -8086,28 +8294,28 @@ function dlgChoose(c){
   if(c.kind==='buy'){var v=insideVenue;closeDialog();if(v)openShopMenu(v);return;}
   if(c.kind==='flirt'){
     var npcF=dlg.npc,extraF=dlg.extra;
-    dlgSay('ആലുവാക്കാരൻ · നീ','🛵','“ചേച്ചി, ചിരി സൂപ്പറാ! ബിസ്മില്ല ഹോട്ടലിൽ ചായ കുടിക്കാൻ വരുന്നോ?”',
+    dlgSay('ആലുവാക്കാരൻ · നീ','🛵','“ചേച്ചി, ചിരി സൂപ്പറാ! ബിസ്മില്ലയിൽ ഒരു ചായ കുടിക്കാൻ വരുന്നോ?”',
       'Chechi, your smile is super! Coming for tea at Bismillah Hotel?',false,function(){
       dlgLater(function(){
         if(!dlg.open)return;
         var replies=[
-          ['“അയ്യോ! വണ്ടി ഓടിക്കുന്ന ചേട്ടൻ ആള് കൊള്ളാമല്ലോ… ചായ ഞാൻ വാങ്ങിത്തരാം, പക്ഷേ പതുക്കെ ഓടിക്കണം!”','Oh! The rider is quite something... I will buy the tea, but ride slowly!'],
-          ['“ഹഹാ! മഴയത്ത് ചായ നല്ലതാ, പക്ഷേ ആദ്യം വീട്ടിൽ എത്തിക്കൂ ചേട്ടാ!”','Haha! Tea in the rain is nice, but first drop me home, chetta!'],
+          ['“അയ്യോ! വണ്ടി ഓടിക്കുന്ന ചേട്ടൻ ആള് കൊള്ളാമല്ലോ! ചായ ഞാൻ വാങ്ങിത്തരാം, പക്ഷേ പതുക്കെ ഓടിക്കണം ട്ടോ!”','Oh! The rider is quite something... I will buy the tea, but ride slowly!'],
+          ['“ഹഹാ! മഴയത്ത് ചായ നല്ലതാ, പക്ഷേ ആദ്യം എന്നെ വീട്ടിൽ എത്തിക്ക് ചേട്ടാ!”','Haha! Tea in the rain is nice, but first drop me home, chetta!'],
           ['“ചിരി സൂപ്പറാണെന്ന് പറഞ്ഞതിന് നന്ദി! ചായ കുടിക്കാം, പഴംപൊരിയും വേണം!”','Thanks for the compliment! Tea yes, and pazhampori too!'],
-          ['“ഏയ്! ഇങ്ങനെ പറഞ്ഞാൽ ഞാൻ ചിരിക്കും, വീട്ടുകാർ കണ്ടാൽ ചേട്ടനെ ഓടിക്കും!”','Hey! Talk like that and I will laugh, if my family sees they will chase you!']
+          ['“ഏയ്! ഇങ്ങനെ പറഞ്ഞാ ഞാൻ ചിരിക്കും, വീട്ടുകാർ കണ്ടാ ചേട്ടനെ ഓടിക്കും ട്ടോ!”','Hey! Talk like that and I will laugh, if my family sees they will chase you!']
         ];
         var r=replies[(window.__flirtIdx=(window.__flirtIdx||0)+1)%replies.length];
         dlgSay(npcF.who,extraF.ava,r[0],r[1],true,function(){
           dlgShowChoices(npcChoices(false));
         });
-      },650);
+      },380);
     });
     return;
   }
   if(!dlg.open||!dlg.npc)return;
   var npc=dlg.npc,extra=dlg.extra;
   dlgSay('ആലുവാക്കാരൻ · നീ','🛵','“'+c.ml.replace(/\s*[👂🗺🙏👋]/g,'')+'”',
-    c.kind==='route'?'Can you tell me the way?':(c.kind==='bye'?'Alright, thank you! I will go.':'Oh, is that so? Tell me more.'),false,function(){
+    c.kind==='route'?'How is the way from here?':(c.kind==='bye'?'Alright, thank you! I will go now.':'Oh, is that so? Then what?'),false,function(){
     dlgLater(function(){
       if(!dlg.open)return;
       if(c.kind==='bye'){
@@ -8124,7 +8332,7 @@ function dlgChoose(c){
           dlgShowChoices(npcChoices(false));
         });
       }
-    },650);
+    },380);
   });
 }
 function openDialog(npc){
@@ -8140,7 +8348,7 @@ function openDialog(npc){
 }
 function closeDialog(){
   if(!dlg.open)return;
-  dlg.open=false;dlg.npc=null;dlgClearTimers();
+  dlg.open=false;dlg.npc=null;dlg.currentML='';dlg.skipLine=null;dlgClearTimers();
   if(dlg.typing){clearInterval(dlg.typing.iv);dlg.typing=null;}
   stopSpeak();
   dlgEl.classList.remove('open');
@@ -8150,13 +8358,13 @@ document.getElementById('dlgClose').addEventListener('click',closeDialog);
 document.getElementById('dlgVoice').addEventListener('click',function(){
   dlg.voice=!dlg.voice;
   this.textContent=dlg.voice?'🔊':'🔇';
-  if(!dlg.voice)stopSpeak();
-  else if(dlg.open&&dlg.npc)speakML(dlgLine.textContent,dlg.npc.female);
+  if(!dlg.voice){if(dlg.skipLine)dlg.skipLine();else stopSpeak();}
+  else if(dlg.open&&dlg.currentML)speakML(dlg.currentML,dlg.currentFemale);
 });
 var nearEnterable=null,nearEnterableD=1e9;
 function talk(){
   unlockSpeech();
-  if(dlg.open){if(dlg.typing)dlg.typing.finish();return;}
+  if(dlg.open){if(dlg.skipLine)dlg.skipLine();return;}
   if(insideVenue&&insideVenue.kind==='shop'&&!(nearTalk&&nearTalkD<4.2)){
     openShopMenu(insideVenue);return;}
   if(nearTalk&&nearTalkD<6.5){openDialog(nearTalk);return;}
@@ -8268,7 +8476,7 @@ function startGame(){
   if(AC&&AC.state==='suspended')AC.resume();
   document.getElementById('start').style.display='none';
   document.body.classList.add('playing');
-  showToast('ആലുവാക്കാരൻ','“പറവൂർ ബസ് സ്റ്റാൻഡ് ഇവിടെത്തന്നെ! പാഴ്‌സൽ എടുത്ത് ചാലക്ക SNIMS-ലേക്ക് ഓടിക്കാം!” 🛵',
+  showToast('ആലുവാക്കാരൻ','“ആ മോനേ, പറവൂർ ബസ് സ്റ്റാൻഡ് ഇവിടെത്തന്നെയാ! പാഴ്‌സൽ എടുത്ത് ചാലക്ക SNIMS-ലേക്ക് പോയ്‌ക്കോ!” 🛵',
     'Paravur bus stand is right here! Take the parcel to SNIMS Chalakka.','🛵');
 }
 document.getElementById('play').addEventListener('click',startGame);

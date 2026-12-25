@@ -7712,7 +7712,10 @@ function readSave(){
   }catch(e){return null;}
 }
 function applySave(d){
-  mi=clamp(Math.round(d.mi||0),0,missions.length);
+  /* missions is defined later in this script; never assume it exists yet */
+  var mTotal=(typeof missions!=='undefined'&&missions&&missions.length)?missions.length:8;
+  var savedMi=(typeof d.mi==='number'&&isFinite(d.mi))?Math.round(d.mi):0;
+  mi=clamp(savedMi,0,mTotal);
   money=Math.max(0,Math.round(d.money||0));
   inventory=Array.isArray(d.inventory)?d.inventory.filter(function(x){return typeof x==='string';}):[];
   finished=!!d.finished;
@@ -7738,10 +7741,16 @@ document.getElementById('phLoadBtn').addEventListener('click',function(){
 });
 /* Continue button on the start screen when a save exists */
 (function(){
-  var d=readSave(),btn=document.getElementById('continueBtn');
+  /* This runs before `missions` is defined below, so guard it: an existing
+     save must never crash the whole script and leave the game on
+     "Loading map…" (seen on iPhone / GitHub Pages). */
+  var d=null,btn=document.getElementById('continueBtn');
+  try{d=readSave();}catch(e){d=null;}
   if(d&&btn){
+    var mTotal=(typeof missions!=='undefined'&&missions&&missions.length)?missions.length:8;
+    var savedMi=(typeof d.mi==='number'&&isFinite(d.mi))?Math.max(0,Math.round(d.mi)):0;
     btn.style.display='inline-block';
-    btn.textContent='▶ Continue · Mission '+(Math.min(d.mi+1,missions.length))+' · ₹'+d.money;
+    btn.textContent='▶ Continue · Mission '+(Math.min(savedMi+1,mTotal))+' · ₹'+d.money;
     btn.addEventListener('click',function(){
       startGame();applySave(d);
       showToast('ആലുവാക്കാരൻ','“വീണ്ടും വന്നല്ലോ! അവിടെ നിന്ന് തുടരാം, പൈസ ₹'+money+' ഉണ്ട്.”',
